@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CatTracks Elective Planner: My Degree</title>
+    <style>
+      :root {
+        /* color tokens */
+        --primary: #3c2a63;
+        --primary-hover: #2e1f4d;
+        --primary-active: #221738;
+        --primary-tint: #ede9f6;
+        --ink: #1f2328;
+        --muted: #4b5563;
+        --line: #6b7280;
+        --bg: #f3f4f6;
+        --surface: #ffffff;
+        --disabled: #e5e7eb;
+        --error: #b3261e;
+        --error-bg: #fcedec;
+        --success: #17663a;
+        --success-bg: #e6f4ea;
+        --focus: #0b57d0;
+
+        /* type scale (1.25) and 8px spacing grid */
+        --t-sm: 0.875rem;
+        --t-md: 1rem;
+        --t-lg: 1.25rem;
+        --t-xl: 1.5625rem;
+        --t-2xl: 1.953rem;
+        --s1: 4px;
+        --s2: 8px;
+        --s3: 12px;
+        --s4: 16px;
+        --s5: 24px;
+        --s6: 32px;
+        --s7: 48px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          var(--t-md)/1.55 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.25;
+        margin: 0 0 var(--s3);
+      }
+      h1 {
+        font-size: var(--t-2xl);
+      }
+      h2 {
+        font-size: var(--t-xl);
+      }
+      h3 {
+        font-size: var(--t-lg);
+      }
+      h1:focus {
+        outline: none;
+      }
+      p {
+        margin: 0 0 var(--s3);
+      }
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .skip {
+        position: absolute;
+        left: var(--s2);
+        top: -80px;
+        background: var(--primary);
+        color: #fff;
+        padding: var(--s3) var(--s4);
+        border-radius: 6px;
+        z-index: 9;
+      }
+      .skip:focus {
+        top: var(--s2);
+      }
+      .top {
+        background: var(--primary);
+        padding: var(--s2) var(--s5);
+        display: flex;
+        gap: var(--s5);
+        flex-wrap: wrap;
+      }
+      .top a {
+        color: #fff;
+        font-weight: 700;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .top a:focus-visible {
+        outline-color: #fff;
+      }
+      nav ul,
+      nav ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: var(--s2);
+        flex-wrap: wrap;
+      }
+      nav[aria-label="Primary"] {
+        background: var(--surface);
+        border-bottom: 1px solid #d1d5db;
+        padding: 0 var(--s5);
+      }
+      nav[aria-label="Primary"] a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 var(--s4);
+        color: var(--primary);
+        text-decoration: none;
+        border-bottom: 4px solid transparent;
+      }
+      nav[aria-label="Primary"] a:hover {
+        background: var(--primary-tint);
+      }
+      nav a[aria-current="page"] {
+        font-weight: 700;
+        border-bottom-color: var(--primary);
+      }
+      nav[aria-label="Breadcrumb"] {
+        padding: var(--s2) var(--s5);
+        font-size: var(--t-sm);
+      }
+      nav[aria-label="Breadcrumb"] li {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      nav[aria-label="Breadcrumb"] li + li::before {
+        content: ">";
+        margin-right: var(--s2);
+      }
+      nav[aria-label="Breadcrumb"] a {
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: var(--s5);
+        padding: 0 var(--s5) var(--s5);
+        align-items: start;
+      }
+      .wrap.one {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (max-width: 820px) {
+        .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .top,
+        nav[aria-label="Primary"],
+        nav[aria-label="Breadcrumb"] {
+          padding-left: var(--s4);
+          padding-right: var(--s4);
+        }
+      }
+      main:focus {
+        outline: none;
+      }
+      .card,
+      aside {
+        background: var(--surface);
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: var(--s4) var(--s5);
+        margin-bottom: var(--s4);
+      }
+      aside {
+        position: sticky;
+        top: var(--s2);
+      }
+      aside h2 {
+        font-size: var(--t-lg);
+      }
+      a {
+        color: var(--primary);
+      }
+      a:hover {
+        color: var(--primary-hover);
+      }
+
+      /* buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--s2);
+        min-height: 44px;
+        min-width: 44px;
+        padding: var(--s2) var(--s4);
+        font: inherit;
+        font-weight: 700;
+        border-radius: 8px;
+        border: 2px solid var(--primary);
+        background: var(--primary);
+        color: #fff;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: var(--primary-hover);
+        color: #fff;
+      }
+      .btn:active {
+        background: var(--primary-active);
+        transform: translateY(1px);
+      }
+      .btn.sec {
+        background: var(--surface);
+        color: var(--primary);
+      }
+      .btn.sec:hover {
+        background: var(--primary-tint);
+        color: var(--primary-hover);
+      }
+      .btn[aria-disabled="true"] {
+        background: var(--disabled);
+        border-color: var(--disabled);
+        color: var(--muted);
+        cursor: not-allowed;
+        transform: none;
+      }
+      aside .btn {
+        display: flex;
+        width: 100%;
+        margin-top: var(--s2);
+      }
+      .spin {
+        width: 16px;
+        height: 16px;
+        border: 3px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: sp 0.8s linear infinite;
+        flex: none;
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spin {
+          animation: none;
+          border-right-color: currentColor;
+          opacity: 0.6;
+        }
+        .btn:active {
+          transform: none;
+        }
+      }
+
+      /* form controls */
+      form[role="search"] {
+        display: flex;
+        gap: var(--s4);
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: var(--s3);
+      }
+      label {
+        font-weight: 600;
+      }
+      select {
+        min-height: 44px;
+        padding: var(--s1) var(--s3);
+        font: inherit;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      select:hover,
+      .opt:hover {
+        border-color: var(--ink);
+      }
+      .chk {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s2);
+        min-height: 44px;
+        font-weight: 600;
+      }
+      .chk input,
+      .opt input {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--primary);
+        margin: 0;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: var(--s3) 0;
+        min-width: 0;
+      }
+      fieldset.bad {
+        border-left: 4px solid var(--error);
+        padding-left: var(--s3);
+      }
+      legend {
+        font-weight: 700;
+        padding: 0;
+        margin-bottom: var(--s1);
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: var(--s3);
+        min-height: 44px;
+        padding: var(--s1) var(--s3);
+        margin-bottom: var(--s2);
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        font-weight: 400;
+        cursor: pointer;
+        background: var(--surface);
+      }
+      .opt:has(input:checked) {
+        border-color: var(--primary);
+        background: var(--primary-tint);
+      }
+      .opt:has(input:focus-visible) {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .hint,
+      .m {
+        color: var(--muted);
+        font-size: var(--t-sm);
+        margin: var(--s1) 0;
+      }
+      
+      /* feedback */
+      .note {
+        margin: var(--s2) 0 0;
+        font-weight: 600;
+        font-size: var(--t-sm);
+      }
+      .note:empty {
+        display: none;
+      }
+      .al {
+        color: var(--error);
+        background: var(--error-bg);
+        border-left: 4px solid var(--error);
+        padding: var(--s2) var(--s3);
+      }
+      .ok {
+        color: var(--success);
+        background: var(--success-bg);
+        border-left: 4px solid var(--success);
+        padding: var(--s2) var(--s3);
+      }
+      .ok a {
+        color: var(--success);
+      }
+      .why {
+        color: var(--muted);
+        font-size: var(--t-sm);
+        margin: var(--s1) 0 0;
+      }
+      .res {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .res li {
+        margin-bottom: var(--s3);
+      }
+      .res article {
+        background: var(--surface);
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: var(--s4) var(--s5);
+      }
+      .res article.busy,
+      [aria-busy="true"] {
+        opacity: 0.55;
+      }
+      .act {
+        display: flex;
+        gap: var(--s4);
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: var(--s3);
+      }
+      .tag {
+        display: inline-block;
+        padding: 0 var(--s2);
+        border-radius: 4px;
+        background: var(--success-bg);
+        color: var(--success);
+        font-weight: 700;
+        font-size: var(--t-sm);
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--s3);
+        flex-wrap: wrap;
+        padding: var(--s3) 0;
+        border-bottom: 1px solid #d1d5db;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        background: var(--surface);
+        font-size: var(--t-sm);
+      }
+      .scroll {
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      @media (max-width: 480px) {
+        th,
+        td {
+          padding: var(--s2);
+        }
+      }
+      caption {
+        text-align: left;
+        font-weight: 700;
+        padding: var(--s2) 0;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: var(--s2) var(--s3);
+        text-align: left;
+        vertical-align: top;
+      }
+      thead th {
+        background: var(--primary-tint);
+      }
+      tbody th {
+        background: var(--bg);
+      }
+      progress {
+        width: 100%;
+        height: 16px;
+        accent-color: var(--primary);
+      }
+      footer {
+        padding: var(--s4) var(--s5);
+        color: var(--muted);
+        font-size: var(--t-sm);
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="top">
+      <a href="#degree">CatTracks</a>
+      <a href="#degree">Back to Degree Audit</a>
+    </header>
+    <nav aria-label="Primary">
+      <ul>
+        <li>
+          <a href="#degree" data-r="degree">My Degree</a>
+        </li>
+        <li>
+          <a href="#find" data-r="find">Find Electives</a>
+        </li>
+        <li>
+          <a href="#schedule" data-r="schedule">My Schedule</a>
+        </li>
+      </ul>
+    </nav>
+    <nav aria-label="Breadcrumb" id="crumb"></nav>
+    <div class="wrap" id="wrap">
+      <main id="main" tabindex="-1"></main>
+      <aside id="aside" aria-label="Summary"></aside>
+    </div>
+    <p id="live" class="vh" role="status" aria-live="polite"></p>
+    <footer>Prototype for a CS 3650 project. Course data is fictional.</footer>
+    <script>
+      const DONE = ["CS 1400", "CS 1410", "CS 2420", "CS 2450", "CS 2705"];
+      const S = (term, crn, d, s, e, o, t, cp) => ({
+        term,
+        crn,
+        d,
+        s,
+        e,
+        o,
+        t,
+        cp: cp || "WSU",
+      });
+      const C = [
+        [
+          "CS 3705",
+          "Protocol Analysis",
+          4,
+          "CS 2705 with a minimum grade of C",
+          "How network protocols work and how traffic is analyzed, including DNS, DHCP, TCP and IP troubleshooting.",
+          [
+            S("Fall 2026", "23188", "TuTh", 630, 705, 13, 24),
+            S("Fall 2026", "23189", "TuTh", 720, 795, 8, 24),
+            S("Spring 2026", "21877", "TuTh", 630, 705, 0, 24),
+          ],
+        ],
+        [
+          "CS 3720",
+          "Network Architectures",
+          4,
+          "CS 2705 with a minimum grade of C",
+          "TCP/IP, sockets and name services in networked environments.",
+          [S("Fall 2026", "23190", "MW", 810, 885, 2, 30)],
+        ],
+        [
+          "CS 3750",
+          "Software Testing",
+          3,
+          "CS 2420 with a minimum grade of C",
+          "Test planning, unit and integration testing, and automated test tools.",
+          [S("Fall 2026", "23201", "TuTh", 810, 885, 9, 28)],
+        ],
+        [
+          "CS 3810",
+          "Computer Graphics",
+          3,
+          "CS 2420 with a minimum grade of C",
+          "Rendering, transformations and the graphics pipeline.",
+          [
+            S("Fall 2026", "23215", "MW", 540, 615, 6, 25),
+            S("Spring 2026", "21902", "MW", 540, 615, 0, 25),
+          ],
+        ],
+        [
+          "CS 3900",
+          "Mobile App Development",
+          3,
+          "CS 2420 with a minimum grade of C",
+          "Designing and building apps for phones and tablets.",
+          [S("Fall 2026", "23230", "TuTh", 900, 975, 0, 30)],
+        ],
+        [
+          "CS 4100",
+          "Machine Learning",
+          4,
+          "MATH 1210 and CS 2420",
+          "Supervised and unsupervised learning, model evaluation and projects.",
+          [S("Fall 2026", "23244", "MW", 630, 705, 11, 30)],
+        ],
+        [
+          "CS 4200",
+          "Database Administration",
+          3,
+          "CS 3550 with a minimum grade of C",
+          "Installing, tuning and securing relational databases.",
+          [S("Spring 2027", "24310", "TuTh", 540, 615, 30, 30)],
+        ],
+        [
+          "CS 4310",
+          "Cloud Computing",
+          3,
+          "CS 2705 with a minimum grade of C",
+          "Virtual infrastructure, containers and scalable services.",
+          [S("Fall 2026", "23258", "TuTh", 540, 615, 4, 24)],
+        ],
+        [
+          "CS 4450",
+          "Human-Computer Interaction",
+          3,
+          "CS 2420 with a minimum grade of C",
+          "Usability principles, prototyping and evaluating interfaces with users.",
+          [S("Fall 2026", "23266", "MW", 900, 975, 7, 24)],
+        ],
+        [
+          "CS 4500",
+          "Cybersecurity Defense",
+          3,
+          "CS 2705 with a minimum grade of C",
+          "Defending networks and systems against common attacks.",
+          [S("Fall 2026", "23271", "Online", 0, 0, 12, 40, "ONL")],
+        ],
+        [
+          "CS 4550",
+          "Game Development",
+          3,
+          "CS 3810 with a minimum grade of C",
+          "Game loops, physics and building a small playable game.",
+          [S("Fall 2026", "23280", "MW", 810, 885, 0, 24)],
+        ],
+        [
+          "CS 4600",
+          "Parallel Computing",
+          3,
+          "CS 3100 with a minimum grade of C",
+          "Threads, synchronization and parallel algorithms.",
+          [S("Spring 2027", "24322", "MW", 810, 885, 24, 24)],
+        ],
+        [
+          "CS 4700",
+          "Embedded Systems",
+          4,
+          "CS 2420 with a minimum grade of C",
+          "Programming microcontrollers and working with sensors.",
+          [S("Fall 2026", "23290", "F", 540, 690, 10, 20)],
+        ],
+        [
+          "CS 4800",
+          "Senior Project Prep",
+          3,
+          "Senior standing",
+          "Planning and scoping a senior project with a faculty mentor.",
+          [S("Fall 2026", "23301", "TuTh", 990, 1065, 15, 25)],
+        ],
+      ].map(([c, t, cr, p, d, s]) => ({
+        c,
+        t,
+        cr,
+        p,
+        d,
+        s,
+        id: c.replace(" ", ""),
+      }));
+      const st = {
+        term: "Fall 2026",
+        open: false,
+        picked: [],
+        sched: [
+          {
+            c: "CS 3230",
+            t: "Operating Systems",
+            cr: 4,
+            core: true,
+            sec: S("Fall 2026", "23150", "TuTh", 630, 705, 0, 30),
+          },
+        ],
+      };
+      const $ = (s) => document.querySelector(s);
+      const T = (m) => {
+        const h = Math.floor(m / 60);
+        return (
+          ((h + 11) % 12) +
+          1 +
+          ":" +
+          String(m % 60).padStart(2, "0") +
+          (h < 12 ? "am" : "pm")
+        );
+      };
+      const W = (s) =>
+        s.d === "Online" ? "Online" : s.d + " " + T(s.s) + "-" + T(s.e);
+      const dy = (d) => d.match(/Tu|Th|M|W|F/g) || [];
+      const clash = (s) =>
+        st.sched.find(
+          (x) =>
+            s.d !== "Online" &&
+            x.sec.d !== "Online" &&
+            dy(x.sec.d).some((d) => dy(s.d).includes(d)) &&
+            s.s < x.sec.e &&
+            x.sec.s < s.e,
+        );
+      const miss = (c) =>
+        (c.p.match(/[A-Z]{2,4} \d{4}/g) || []).filter((x) => !DONE.includes(x));
+      const vis = (c) =>
+        c.s.filter(
+          (s) =>
+            (st.term === "All terms" || s.term === st.term) &&
+            (!st.open || s.o > 0),
+        );
+      const has = (c) => st.sched.some((x) => x.c === c.c);
+      const nEl = () => st.sched.filter((x) => !x.core).length;
+      const say = (m) => {
+        const l = $("#live");
+        l.textContent = "";
+        setTimeout(() => (l.textContent = m), 40);
+      };
+      const slot = (id) => `
+        <div class="note al" id="al-${id}" role="alert"></div>
+        <div class="note ok" id="ok-${id}" role="status"></div>
+      `;
+
+      function why(c) {
+        const m = miss(c);
+        return has(c)
+          ? ""
+          : m.length
+            ? `Missing prerequisite: ${m.join(", ")}.`
+            : !vis(c).some((s) => s.o > 0)
+              ? "No seats are open for this term."
+              : "";
+      }
+      function card(c, i) {
+        const v = vis(c),
+          w = why(c),
+          added = has(c),
+          dis = !!w || added;
+        const secs =
+          v.length > 1
+            ? `
+                <fieldset id="fs-${c.id}" aria-describedby="al-${c.id}">
+                  <legend>Choose a section</legend>
+                  ${v
+                    .map(
+                      (s) => `
+                        <label class="opt" for="r-${s.crn}">
+                          <input
+                            type="radio"
+                            id="r-${s.crn}"
+                            name="sec-${c.id}"
+                            value="${s.crn}"
+                          />
+                          ${W(s)}, ${s.o} of ${s.t} seats open
+                        </label>
+                      `,
+                    )
+                    .join("")}
+                </fieldset>
+              `
+            : v
+                .map(
+                  (s) => `
+                    <p class="m">
+                      ${s.term} | ${W(s)} | ${s.cp} |
+                      <b>${s.o} of ${s.t} seats open</b>
+                    </p>
+                  `,
+                )
+                .join("");
+        return `
+          <li>
+            <article aria-labelledby="h-${c.id}">
+              <h3 id="h-${c.id}">${c.c} ${c.t}</h3>
+              <p class="m">
+                ${c.cr} credits | Upper division | Prerequisite: ${c.p}
+              </p>
+              ${secs}
+              <div class="act">
+                <button
+                  type="button"
+                  class="btn sec"
+                  data-d="${i}"
+                  aria-expanded="false"
+                  aria-controls="d-${c.id}"
+                >
+                  Show details
+                </button>
+                <label class="chk">
+                  <input
+                    type="checkbox"
+                    data-c="${c.c}"
+                    ${st.picked.includes(c.c) ? " checked" : ""}
+                  />
+                  Compare
+                  <span class="vh">${c.c}</span>
+                </label>
+                <button
+                  type="button"
+                  class="btn"
+                  data-add="${c.c}"
+                  id="add-${c.id}"
+                  aria-disabled="${dis}"
+                  ${w ? ` aria-describedby="why-${c.id}"` : ""}
+                >
+                  ${added ? "Added" : "Add to schedule"}
+                </button>
+              </div>
+              ${
+                w
+                  ? `
+                      <p class="why" id="why-${c.id}">${w}</p>
+                    `
+                  : ""
+              }${slot(c.id)}
+              <div id="d-${c.id}" hidden><p>${c.d}</p></div>
+            </article>
+          </li>
+        `;
+      }
+      function results() {
+        const l = C.filter((c) => vis(c).length);
+        $("#res").innerHTML =
+          l.map(card).join("") ||
+          '<li class="card">No courses match your filters. Use Clear filters to start over.</li>';
+        $("#res").removeAttribute("aria-busy");
+        const m = l.length
+          ? `${l.length} courses match`
+          : "No courses match your filters. Use Clear filters to start over.";
+        $("#st").textContent = m;
+        say(m);
+      }
+      function load() {
+        // asynchronous update with visible feedback
+        $("#res").setAttribute("aria-busy", "true");
+        $("#st").innerHTML =
+          '<span class="spin" aria-hidden="true"></span> Updating results...';
+        setTimeout(results, 450);
+      }
+      function tray() {
+        const n = st.picked.length;
+        $("#trayn").textContent = `${n} of 3 selected`;
+        $("#trayl").innerHTML = st.picked
+          .map(
+            (c) => `
+              <li>${c}</li>
+            `,
+          )
+          .join("");
+        $("#cmpbtn").setAttribute("aria-disabled", String(n < 2));
+      }
+      function add(c, crn, sfx) {
+        const id = sfx || c.id,
+          al = $("#al-" + id),
+          ok = $("#ok-" + id),
+          b = $("#add-" + id);
+        al.textContent = "";
+        ok.textContent = "";
+        if (has(c) || b.getAttribute("aria-disabled") === "true") return;
+        const v = vis(c);
+        let s = v.find((x) => x.crn === crn);
+        if (!s) {
+          const f = $("#fs-" + c.id);
+          if (f) {
+            f.classList.add("bad");
+            al.textContent = `Choose a section for ${c.c} before adding it.`;
+            f.querySelector("input").focus();
+            return;
+          }
+          s = v[0] || c.s[0];
+        }
+        const k = clash(s);
+        if (k) {
+          al.textContent = `${c.c} (${W(s)}) overlaps ${k.c} ${k.t} (${W(k.sec)}). Choose another section or course.`;
+          return;
+        }
+        b.setAttribute("aria-disabled", "true");
+        b.innerHTML = '<span class="spin" aria-hidden="true"></span> Adding...';
+        b.closest("article,main").setAttribute("aria-busy", "true");
+        setTimeout(() => {
+          st.sched.push({ c: c.c, t: c.t, cr: c.cr, sec: s });
+          b.textContent = "Added";
+          b.closest("article,main").removeAttribute("aria-busy");
+          ok.innerHTML = `${c.c} added to your ${s.term} schedule. <a href="#schedule">View schedule</a>`;
+          const w = $("#why-" + c.id);
+          if (w) w.remove();
+          say(
+            `${c.c} added to your schedule. Electives planned: ${nEl()} of 2.`,
+          );
+        }, 900);
+      }
+      const crumbs = {
+        degree: "",
+        find: '<li><a href="#degree">My Degree</a></li><li aria-current="page">Find Electives</li>',
+        compare:
+          '<li><a href="#degree">My Degree</a></li><li><a href="#find">Find Electives</a></li><li aria-current="page">Compare</li>',
+        schedule:
+          '<li><a href="#degree">My Degree</a></li><li aria-current="page">My Schedule</li>',
+      };
+      const titles = {
+        degree: "My Degree",
+        find: "Find Electives",
+        compare: "Compare courses",
+        schedule: "My Schedule",
+      };
+      function prog() {
+        return `
+          <h2>Degree progress</h2>
+          <progress value="${86 + nEl() * 3}" max="120">
+            ${86 + nEl() * 3} of 120 credits
+          </progress>
+          <p class="m">
+            ${86 + nEl() * 3} of 120 credits (planned courses included)
+          </p>
+          <p>Electives planned: ${nEl()} of 2</p>
+        `;
+      }
+      const pages = {
+        degree() {
+          const row = (n) => {
+            const x = st.sched.filter((y) => !y.core)[n - 1];
+            return `
+              <div class="row">
+                <span>
+                  <b>CS Elective Course #${n}</b>
+                  ${
+                    x
+                      ? `
+                          <span class="tag">Planned: ${x.c}</span>
+                        `
+                      : "still needed"
+                  }
+                </span>
+                ${
+                  x
+                    ? ""
+                    : `
+                        <a
+                          class="btn"
+                          href="#find"
+                          aria-label="Find electives for CS Elective Course #${n}"
+                        >
+                          Find electives
+                        </a>
+                      `
+                }
+              </div>
+            `;
+          };
+          $("#main").innerHTML = `
+            <h1 tabindex="-1">Degree Evaluation: Computer Science, BS</h1>
+            <section class="card" aria-labelledby="done-h">
+              <h2 id="done-h">Completed requirements</h2>
+              <button
+                type="button"
+                class="btn sec"
+                id="core"
+                aria-expanded="false"
+                aria-controls="core-l"
+              >
+                Core courses (12 of 12 complete)
+              </button>
+              <ul id="core-l" hidden>
+                <li>${DONE.join("</li><li>")}</li>
+              </ul>
+            </section>
+            <section class="card" aria-labelledby="todo-h">
+              <h2 id="todo-h">Remaining requirements</h2>
+              ${row(1)}${row(2)}
+            </section>
+          `;
+          $("#aside").innerHTML = prog();
+        },
+        find() {
+          $("#main").innerHTML = `
+            <h1 tabindex="-1">Find electives: CS Elective Course</h1>
+            <section class="card" aria-labelledby="f-h">
+              <h2 id="f-h" class="vh">Filters</h2>
+              <form role="search" aria-label="Filter courses" id="flt">
+                <label>
+                  Term
+                  <select id="term">
+                    <option>Fall 2026</option>
+                    <option>Spring 2027</option>
+                    <option>All terms</option>
+                  </select>
+                </label>
+                <label class="chk">
+                  <input type="checkbox" id="open" />
+                  Open seats only
+                </label>
+                <button type="button" class="btn sec" id="clear">
+                  Clear filters
+                </button>
+              </form>
+              <p id="st" class="hint"></p>
+            </section>
+            <section aria-labelledby="r-h">
+              <h2 id="r-h" class="vh">Results</h2>
+              <ul class="res" id="res"></ul>
+            </section>
+          `;
+          $("#term").value = st.term;
+          $("#open").checked = st.open;
+          results();
+          $("#aside").innerHTML = `
+            <h2>Compare tray</h2>
+            <p id="trayn"></p>
+            <ul id="trayl"></ul>
+            <button
+              type="button"
+              class="btn"
+              id="cmpbtn"
+              aria-disabled="true"
+              aria-describedby="trayn"
+            >
+              Compare
+            </button>
+            <button type="button" class="btn sec" id="clr">
+              Clear selection
+            </button>
+          `;
+          tray();
+        },
+        compare() {
+          const cs = st.picked.map((k) => C.find((c) => c.c === k)),
+            s0 = (c) => vis(c)[0] || c.s[0],
+            r = (l, f) => `
+              <tr>
+                <th scope="row">${l}</th>
+                ${cs
+                  .map(
+                    (c) => `
+                      <td>${f(c)}</td>
+                    `,
+                  )
+                  .join("")}
+              </tr>
+            `;
+          $("#main").innerHTML = `
+            <h1 tabindex="-1">Compare courses</h1>
+            <p>
+              <button type="button" class="btn sec" id="back">
+                Back to results
+              </button>
+            </p>
+            <div
+              class="scroll"
+              role="region"
+              aria-label="Course comparison table"
+              tabindex="0"
+            >
+              <table>
+                <caption>${cs.map((c) => c.c).join(" and ")} compared</caption>
+                <thead>
+                  <tr>
+                    <td></td>
+                    ${cs
+                      .map(
+                        (c) => `
+                          <th scope="col">${c.c} ${c.t}</th>
+                        `,
+                      )
+                      .join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${r("Credits", (c) => c.cr)}${r("Prerequisites", (c) => c.p)}${r("Term", (c) => s0(c).term)}${r("Meeting times", (c) => W(s0(c)))}${r("Seats open", (c) => s0(c).o + " of " + s0(c).t)}${r("Campus", (c) => s0(c).cp)}
+                </tbody>
+              </table>
+            </div>
+            <div class="act">
+              ${cs
+                .map(
+                  (c) => `
+                    <span>
+                      <button
+                        type="button"
+                        class="btn"
+                        data-add="${c.c}"
+                        data-x="cmp-${c.id}"
+                        id="add-cmp-${c.id}"
+                        aria-label="Add ${c.c} to schedule"
+                        aria-disabled="${!!why(c) || has(c)}"
+                      >
+                        ${has(c) ? "Added" : "Add " + c.c}
+                      </button>
+                      ${
+                        why(c)
+                          ? `
+                              <span class="why">${why(c)}</span>
+                            `
+                          : ""
+                      }
+                    </span>
+                  `,
+                )
+                .join("")}
+            </div>
+            ${cs.map((c) => slot("cmp-" + c.id)).join("")}
+          `;
+          $("#aside").innerHTML = "";
+        },
+        schedule() {
+          $("#main").innerHTML = `
+            <h1 tabindex="-1">My Schedule: Fall 2026</h1>
+            <section class="card" aria-labelledby="p-h">
+              <h2 id="p-h">Planned courses</h2>
+              <ul class="res">
+                ${st.sched
+                  .map(
+                    (x, i) => `
+                      <li class="row">
+                        <span>
+                          <b>${x.c} ${x.t}</b>
+                          <br />
+                          <span class="m">${W(x.sec)} | ${x.cr} credits</span>
+                        </span>
+                        ${
+                          x.core
+                            ? ""
+                            : `
+                                <button
+                                  type="button"
+                                  class="btn sec"
+                                  data-rm="${i}"
+                                  aria-label="Remove ${x.c} from schedule"
+                                >
+                                  Remove
+                                </button>
+                              `
+                        }
+                      </li>
+                    `,
+                  )
+                  .join("")}
+              </ul>
+              <p><a class="btn sec" href="#find">Find more electives</a></p>
+            </section>
+          `;
+          $("#aside").innerHTML =
+            prog() +
+            '<a class="btn sec" href="#degree">View degree progress</a>';
+        },
+      };
+      function route(first) {
+        const h = location.hash.slice(1) || "degree";
+        if (!pages[h]) return;
+        pages[h]();
+        $("#crumb").innerHTML = crumbs[h]
+          ? `
+              <ol>
+                ${crumbs[h]}
+              </ol>
+            `
+          : "";
+        $("#wrap").className = h === "compare" ? "wrap one" : "wrap";
+        $("#aside").hidden = h === "compare";
+        document.querySelectorAll("nav[aria-label=Primary] a").forEach((a) => {
+          a.dataset.r === (h === "compare" ? "find" : h)
+            ? a.setAttribute("aria-current", "page")
+            : a.removeAttribute("aria-current");
+        });
+        document.title = "CatTracks Elective Planner: " + titles[h];
+        if (!first) {
+          $("#main h1").focus();
+          say(titles[h] + " page");
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const t = e.target,
+          B = (s) => t.closest(s);
+        let b = B("[data-d]");
+        if (b) {
+          const p = $("#d-" + b.getAttribute("aria-controls").slice(2)),
+            o = b.getAttribute("aria-expanded") === "true";
+          b.setAttribute("aria-expanded", String(!o));
+          p.hidden = o;
+          b.textContent = o ? "Show details" : "Hide details";
+        }
+        if (B("#core")) {
+          const l = $("#core-l"),
+            o = l.hidden;
+          l.hidden = !o;
+          B("#core").setAttribute("aria-expanded", String(o));
+        }
+        if (B("#clear")) {
+          st.term = "Fall 2026";
+          st.open = false;
+          $("#term").value = st.term;
+          $("#open").checked = false;
+          load();
+        }
+        if (B("#clr")) {
+          st.picked = [];
+          tray();
+          results();
+        }
+        if (B("#cmpbtn")) {
+          st.picked.length < 2
+            ? say("Select at least 2 courses to compare.")
+            : (location.hash = "#compare");
+        }
+        if (B("#back")) location.hash = "#find";
+        b = B("[data-add]");
+        if (b) {
+          const c = C.find((x) => x.c === b.dataset.add),
+            f = $("#fs-" + c.id),
+            r = f && f.querySelector("input:checked");
+          add(c, r && r.value, b.dataset.x);
+        }
+        b = B("[data-rm]");
+        if (b) {
+          const x = st.sched.splice(+b.dataset.rm, 1)[0];
+          pages.schedule();
+          $("#aside").innerHTML =
+            prog() +
+            '<a class="btn sec" href="#degree">View degree progress</a>';
+          say(x.c + " removed from your schedule.");
+        }
+      });
+      document.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t.id === "term") {
+          st.term = t.value;
+          load();
+        } else if (t.id === "open") {
+          st.open = t.checked;
+          load();
+        } else if (t.dataset.c) {
+          if (t.checked) {
+            if (st.picked.length >= 3) {
+              t.checked = false;
+              say("You can compare up to 3 courses. Clear one to add another.");
+              return;
+            }
+            st.picked.push(t.dataset.c);
+          } else st.picked = st.picked.filter((x) => x !== t.dataset.c);
+          tray();
+        } else if (t.name && t.name.startsWith("sec-")) {
+          const id = t.name.slice(4);
+          $("#fs-" + id).classList.remove("bad");
+          $("#al-" + id).textContent = "";
+          $("#ok-" + id).textContent = "Section " + t.value + " selected.";
+        }
+      });
+      window.addEventListener("hashchange", () => route(false));
+      route(true);
+    </script>
+  </body>
+</html>

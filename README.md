@@ -1,7 +1,9 @@
 ﻿# CatTracks Elective Lookup: Usability Audit, IA Mapping and Accessible Prototype
 
 **Course:** CS 3650 (Human-Computer Interaction), Weber State University
+
 **Author:** Caleb Park
+
 **Live prototype (Phase 3):** https://cpark340.github.io/cs3650-usability-audit/phase3_prototype/ 
 
 ## Project Overview

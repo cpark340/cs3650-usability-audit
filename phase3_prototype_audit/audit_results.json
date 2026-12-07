@@ -1,0 +1,515 @@
+{
+ "axe": [
+  {
+   "state": "My Degree",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 38
+  },
+  {
+   "state": "My Degree (core courses expanded)",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 38
+  },
+  {
+   "state": "Find Electives",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 41
+  },
+  {
+   "state": "Find Electives (validation error shown)",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 41
+  },
+  {
+   "state": "Find Electives (conflict message shown)",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 41
+  },
+  {
+   "state": "Find Electives (course added)",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 42
+  },
+  {
+   "state": "Compare",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 42
+  },
+  {
+   "state": "My Schedule",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 36
+  },
+  {
+   "state": "degree (375 px)",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 38
+  },
+  {
+   "state": "find (375 px)",
+   "violations": [],
+   "needs_review": [],
+   "rules_passed": 41
+  }
+ ],
+ "targets": [
+  {
+   "state": "My Degree",
+   "count": 8,
+   "min_w": 79,
+   "min_h": 44,
+   "under_44": []
+  },
+  {
+   "state": "Find Electives",
+   "count": 49,
+   "min_w": 73,
+   "min_h": 44,
+   "under_44": []
+  },
+  {
+   "state": "Compare",
+   "count": 10,
+   "min_w": 73,
+   "min_h": 44,
+   "under_44": []
+  },
+  {
+   "state": "My Schedule",
+   "count": 8,
+   "min_w": 73,
+   "min_h": 44,
+   "under_44": []
+  },
+  {
+   "state": "degree (375 px)",
+   "count": 8,
+   "min_w": 79,
+   "min_h": 44,
+   "under_44": []
+  },
+  {
+   "state": "find (375 px)",
+   "count": 49,
+   "min_w": 73,
+   "min_h": 44,
+   "under_44": []
+  }
+ ],
+ "focus": [
+  {
+   "state": "My Degree",
+   "stops": 9,
+   "all_visible_ring": true,
+   "min_ring_contrast": 5.8,
+   "low_contrast": [],
+   "order_suspect": [],
+   "sequence": [
+    "Skip to main content",
+    "CatTracks",
+    "Back to Degree Audit",
+    "My Degree",
+    "Find Electives",
+    "My Schedule",
+    "Core courses (12 of 12 compl",
+    "Find electives for CS Electi",
+    "Find electives for CS Electi"
+   ]
+  },
+  {
+   "state": "Find Electives",
+   "stops": 49,
+   "all_visible_ring": true,
+   "min_ring_contrast": 5.8,
+   "low_contrast": [],
+   "order_suspect": [
+    [
+     "open",
+     "Clear filters"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "",
+     "Add to schedule"
+    ],
+    [
+     "Add to schedule",
+     "Compare"
+    ]
+   ],
+   "sequence": [
+    "Skip to main content",
+    "CatTracks",
+    "Back to Degree Audit",
+    "My Degree",
+    "Find Electives",
+    "My Schedule",
+    "My Degree",
+    "Fall 2026Spring 2027All term",
+    "open",
+    "Clear filters",
+    "r-23188",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Show details",
+    "",
+    "Add to schedule",
+    "Compare",
+    "Clear selection"
+   ]
+  },
+  {
+   "state": "Compare",
+   "stops": 4,
+   "all_visible_ring": true,
+   "min_ring_contrast": 5.8,
+   "low_contrast": [],
+   "order_suspect": [],
+   "sequence": [
+    "Back to results",
+    "Course comparison table",
+    "Add CS 3750 to schedule",
+    "Add CS 4310 to schedule"
+   ]
+  },
+  {
+   "state": "My Schedule",
+   "stops": 9,
+   "all_visible_ring": true,
+   "min_ring_contrast": 5.8,
+   "low_contrast": [],
+   "order_suspect": [
+    [
+     "Find more electives",
+     "View degree progress"
+    ]
+   ],
+   "sequence": [
+    "Skip to main content",
+    "CatTracks",
+    "Back to Degree Audit",
+    "My Degree",
+    "Find Electives",
+    "My Schedule",
+    "My Degree",
+    "Find more electives",
+    "View degree progress"
+   ]
+  }
+ ],
+ "keyboard": [
+  {
+   "step": "A1 Tab to 'Find electives' link for Elective #2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A2 Enter opens Find Electives (h1 focused)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A3 Tab to 'Open seats only' and Space toggles it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A4 Results update after toggle",
+   "pass": true,
+   "detail": "10 results"
+  },
+  {
+   "step": "A5 Space selects Compare on CS 3750",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A6 Space selects Compare on CS 4310",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A7 Tray shows 2 of 3",
+   "pass": true,
+   "detail": "2 of 3 selected"
+  },
+  {
+   "step": "A8 Tab to Compare and Enter opens compare view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A9 Compare table shown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A10 Tab to Add CS 3750 and Enter adds it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "A11 Confirmation shown",
+   "pass": true,
+   "detail": "CS 3750 added to your Fall 2026 schedule. View schedule"
+  },
+  {
+   "step": "B1 Tab to Find electives #1, Enter",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "B2 Tab to Add CS 4100 (disabled with reason, still focusable)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "B3 CS 4100 reason is announced via aria-describedby",
+   "pass": true,
+   "detail": "Missing prerequisite: MATH 1210."
+  },
+  {
+   "step": "B4 Tab to Add CS 3705, Enter with no section shows error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "B5 Error appears and focus moves to first radio",
+   "pass": true,
+   "detail": "Choose a section for CS 3705 before adding it."
+  },
+  {
+   "step": "B6 Arrow Down selects 2nd section (radio arrow keys)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "B7 Arrow Up selects 1st section",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "B8 Conflict message names CS 3230",
+   "pass": true,
+   "detail": "CS 3705 (TuTh 10:30am-11:45am) overlaps CS 3230 Operating Systems (TuTh 10:30am-11:45am). Choose another section or course."
+  },
+  {
+   "step": "B9 Shift+Tab back to radios and choose 2nd section",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "step": "B10 Course added with confirmation",
+   "pass": true,
+   "detail": "CS 3705 added to your Fall 2026 schedule. View schedule"
+  },
+  {
+   "step": "B11 Degree page shows Elective #1 planned",
+   "pass": true,
+   "detail": "ed requirements Core courses (12 of 12 complete) Remaining requirements CS Elective Course #1 Planned: CS 3705 CS Elective Course #2 still needed Find electives"
+  }
+ ],
+ "responsive": [
+  {
+   "state": "My Degree",
+   "width": 1280,
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "overflow": false
+  },
+  {
+   "state": "My Degree",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "state": "My Degree",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "state": "My Degree",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "state": "Find Electives",
+   "width": 1280,
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "overflow": false
+  },
+  {
+   "state": "Find Electives",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "state": "Find Electives",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "state": "Find Electives",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "state": "Compare",
+   "width": 1280,
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "overflow": false
+  },
+  {
+   "state": "Compare",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "state": "Compare",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "state": "Compare",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  },
+  {
+   "state": "My Schedule",
+   "width": 1280,
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "overflow": false
+  },
+  {
+   "state": "My Schedule",
+   "width": 768,
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "overflow": false
+  },
+  {
+   "state": "My Schedule",
+   "width": 375,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "overflow": false
+  },
+  {
+   "state": "My Schedule",
+   "width": 320,
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "overflow": false
+  }
+ ],
+ "contrast_pairs": [],
+ "flow_checks": {
+  "clash_message": "CS 3705 (TuTh 10:30am-11:45am) overlaps CS 3230 Operating Systems (TuTh 10:30am-11:45am). Choose another section or course.",
+  "loading_label": "Adding...",
+  "success": "CS 3705 added to your Fall 2026 schedule. View schedule"
+ }
+}

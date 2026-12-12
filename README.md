@@ -12,7 +12,7 @@
 | Deliverable | Link |
 |---|---|
 | Live interactive prototype | https://cpark340.github.io/cs3650-usability-audit/phase3_prototype/ |
-| Slide deck (12 slides, speaker notes in every slide) | [Final_Presentation.pptx](Phase3/showcase/Final_Presentation.pptx) and https://docs.google.com/presentation/d/1ERkfoO7fBhbh_ymfNZ6yqraIVr-MzRz6/edit?usp=sharing&ouid=101687168546820548889&rtpof=true&sd=true |
+| Slide deck (12 slides, speaker notes in every slide) https://docs.google.com/presentation/d/1ERkfoO7fBhbh_ymfNZ6yqraIVr-MzRz6/edit?usp=sharing&ouid=101687168546820548889&rtpof=true&sd=true | [Final_Presentation.pptx](Phase3/showcase/Final_Presentation.pptx) |
 | Slides with speaker notes visible (PDF) | [Final_Presentation_With_Notes.pdf](Phase3/showcase/Final_Presentation_With_Notes.pdf) |
 | 1-minute elevator pitch (75 seconds or less) | [Elevator_pitch.mp4](Phase3/showcase/Elavator_pitch.mp4) |
 | Design brief | [Design_Brief.pdf](Phase3/showcase/Design_Brief.pdf) |

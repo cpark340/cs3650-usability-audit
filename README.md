@@ -12,10 +12,10 @@
 | Deliverable | Link |
 |---|---|
 | Live interactive prototype | https://cpark340.github.io/cs3650-usability-audit/phase3_prototype/ |
-| Slide deck (12 slides, speaker notes in every slide) | [`showcase/Final_Presentation.pptx`](Showcase/Final_Presentation.pptx) and online copy: https://docs.google.com/presentation/d/1ERkfoO7fBhbh_ymfNZ6yqraIVr-MzRz6/edit?usp=sharing&ouid=101687168546820548889&rtpof=true&sd=true |
-| Slides with speaker notes visible (PDF) | [`showcase/Final_Presentation_With_Notes.pdf`](Showcase/Final_Presentation_With_Notes.pdf) |
-| 1-minute elevator pitch [`showcase/Elevator_pitch.mp4`] |
-| Design brief | [`showcase/Design_Brief.pdf`](Showcase/Design_Brief.pdf) |
+| Slide deck (12 slides, speaker notes in every slide) | [`Phase3/showcase/Final_Presentation.pptx`](Showcase/Final_Presentation.pptx) and online copy: https://docs.google.com/presentation/d/1ERkfoO7fBhbh_ymfNZ6yqraIVr-MzRz6/edit?usp=sharing&ouid=101687168546820548889&rtpof=true&sd=true |
+| Slides with speaker notes visible (PDF) | [`Phase3/showcase/Final_Presentation_With_Notes.pdf`](Showcase/Final_Presentation_With_Notes.pdf) |
+| 1-minute elevator pitch [`Phase3/showcase/Elevator_pitch.mp4`] |
+| Design brief | [`Phase3/showcase/Design_Brief.pdf`](Showcase/Design_Brief.pdf) |
 | Phase 1 folder | [`Phase1/`](Phase1/) |
 | Phase 2 folder | [`Phase2/`](Phase2/) |
 | Phase 3 folder | [`Phase3/`](Phase3/) |

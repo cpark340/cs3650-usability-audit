@@ -15,7 +15,7 @@
 | Slide deck (12 slides, speaker notes in every slide) | [`showcase/Final_Presentation.pptx`](Showcase/Final_Presentation.pptx) and online copy: https://docs.google.com/presentation/d/1ERkfoO7fBhbh_ymfNZ6yqraIVr-MzRz6/edit?usp=sharing&ouid=101687168546820548889&rtpof=true&sd=true |
 | Slides with speaker notes visible (PDF) | [`showcase/Final_Presentation_With_Notes.pdf`](Showcase/Final_Presentation_With_Notes.pdf) |
 | 1-minute elevator pitch [`showcase/Elevator_pitch.mp4`] |
-| Design brief | [`showcase/Design_Brief.pdf`](Showcase/Design_Brief.pdf) ([Word copy](Showcase/Design_Brief.docx)) |
+| Design brief | [`showcase/Design_Brief.pdf`](Showcase/Design_Brief.pdf) |
 | Phase 1 folder | [`Phase1/`](Phase1/) |
 | Phase 2 folder | [`Phase2/`](Phase2/) |
 | Phase 3 folder | [`Phase3/`](Phase3/) |

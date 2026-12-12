@@ -12,22 +12,22 @@
 | Deliverable | Link |
 |---|---|
 | Live interactive prototype | https://cpark340.github.io/cs3650-usability-audit/phase3_prototype/ |
-| Slide deck (12 slides, speaker notes in every slide) | [`Phase3/showcase/Final_Presentation.pptx`](Showcase/Final_Presentation.pptx) and online copy: https://docs.google.com/presentation/d/1ERkfoO7fBhbh_ymfNZ6yqraIVr-MzRz6/edit?usp=sharing&ouid=101687168546820548889&rtpof=true&sd=true |
-| Slides with speaker notes visible (PDF) | [`Phase3/showcase/Final_Presentation_With_Notes.pdf`](Showcase/Final_Presentation_With_Notes.pdf) |
-| 1-minute elevator pitch [`Phase3/showcase/Elevator_pitch.mp4`] |
-| Design brief | [`Phase3/showcase/Design_Brief.pdf`](Showcase/Design_Brief.pdf) |
-| Phase 1 folder | [`Phase1/`](Phase1/) |
-| Phase 2 folder | [`Phase2/`](Phase2/) |
-| Phase 3 folder | [`Phase3/`](Phase3/) |
+| Slide deck (12 slides, speaker notes in every slide) | [Final_Presentation.pptx](Phase3/showcase/Final_Presentation.pptx) and [online copy (Google Slides)](https://docs.google.com/presentation/d/1ERkfoO7fBhbh_ymfNZ6yqraIVr-MzRz6/edit?usp=sharing&ouid=101687168546820548889&rtpof=true&sd=true) |
+| Slides with speaker notes visible (PDF) | [Final_Presentation_With_Notes.pdf](Phase3/showcase/Final_Presentation_With_Notes.pdf) |
+| 1-minute elevator pitch (75 seconds or less) | [Elevator_pitch.mp4](Phase3/showcase/Elevator_pitch.mp4) |
+| Design brief | [Design_Brief.pdf](Phase3/showcase/Design_Brief.pdf) |
+| Phase 1 folder | [Phase1/](Phase1/) |
+| Phase 2 folder | [Phase2/](Phase2/) |
+| Phase 3 folder | [Phase3/](Phase3/) |
 
 ## The story in one table
 
 | Phase | What I did | Key result |
 |---|---|---|
-| 1. Diagnose | Observed 3 CS students, audited CatTracks with Nielsen's 10 heuristics and WCAG 2.1 AA | 13 problems (4 major, 9 minor); 2 of 3 students left the tool to cope |
-| 2. Restructure | Card sort (3 participants, 16 cards), sitemap, 2 user flows, 4 wireframes, semantic HTML plan | 11 of 120 card pairs grouped by all 3; filters, identity and logistics, and actions became the IA |
-| 3. Build and verify | Accessible prototype with a purple and gray design system; axe, keyboard, W3C, Lighthouse and screen-reader checks | 0 axe violations, 22/22 keyboard steps, W3C: no errors or warnings, Lighthouse 100/100/100/90, all targets at least 44 x 44 px |
-| Validate | Same 3 participants on baseline replica and prototype | SUS 30.0 to 87.5; time 247.7 s to 80.3 s; errors 3.0 to 0.0 |
+| 1. Diagnose | Observed 3 CS students, audited CatTracks with Nielsen's 10 heuristics and WCAG 2.1 AA | 13 problems (4 major, 9 minor), 2 of 3 students left the tool to cope |
+| 2. Restructure | Card sort (3 participants, 16 cards), sitemap, 2 user flows, 4 wireframes, semantic HTML plan | 11 of 120 card pairs grouped by all 3, filters, identity and logistics, and actions became the IA |
+| 3. Build and verify | Accessible prototype with a purple and gray design system, axe, keyboard, W3C, Lighthouse and screen-reader checks | 0 axe violations, 22/22 keyboard steps, W3C: no errors or warnings, Lighthouse 100/100/100/90, all targets at least 44 x 44 px |
+| Validate | Same 3 participants on baseline replica and prototype | SUS 30.0 to 87.5, time 247.7 s to 80.3 s; errors 3.0 to 0.0 |
 
 ## Repository layout
 
@@ -46,13 +46,13 @@ Showcase/                      deck (PPTX), deck with notes (PDF), pitch script,
 
 **Phase 2** ([report](Phase2/Phase2_IA_Blueprint.pdf), [artifacts](Phase2/IA_Mapping/)): Card sort evidence led to a Find Electives page with a persistent filter bar, result cards that show identity then logistics, a compare tray, and Back to Degree Audit in the header.
 
-**Phase 3** (verified on the live site: W3C Nu Html Checker no errors or warnings; Lighthouse desktop 100 performance, 100 accessibility, 100 best practices, 90 SEO; screen-reader walkthrough passed) ([report](Phase3/Phase3_Verification_Report.pdf), [prototype](phase3_prototype/index.html)): A single-file HTML, CSS and JavaScript prototype with focus, error, conflict and loading states.
+**Phase 3** (verified on the live site: W3C Nu Html Checker no errors or warnings, Lighthouse desktop 100 performance, 100 accessibility, 100 best practices, 90 SEO; screen-reader walkthrough passed) ([report](Phase3/Phase3_Verification_Report.pdf), [prototype](phase3_prototype/index.html)): A single-file HTML, CSS and JavaScript prototype with focus, error, conflict and loading states.
 
 ## Post-Mortem Reflection
 
 **1. Looking back across the full semester lifecycle, which HCI research method surprised you the most in how it reshaped your final interface, and why?**
 
-The card sort surprised me most. I assumed seat availability was plain course information, but one of three participants treated it as a filter and two as course information, and all three kept filters in their own group. That small split led me to put an Open seats only toggle in the persistent filter bar and to show seat counts on every card. In Phase 3, P01 used the toggle immediately and no participant made an error or picked a closed section, which had happened in the baseline. Contextual observation told me what hurt; the card sort told me where students expected the fix to live.
+The card sort surprised me most. I assumed seat availability was plain course information, but one of three participants treated it as a filter and two as course information, and all three kept filters in their own group. That small split led me to put an Open seats only toggle in the persistent filter bar and to show seat counts on every card. In Phase 3, P01 used the toggle immediately and no participant made an error or picked a closed section, which had happened in the baseline. Contextual observation told me what hurt, the card sort told me where students expected the fix to live.
 
 **2. What was the hardest trade-off you had to make when distilling 15 weeks of research and engineering into a 60-second pitch and a 12-slide deck?**
 
